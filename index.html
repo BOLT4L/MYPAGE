@@ -284,5 +284,107 @@ document.querySelectorAll(".projects article").forEach(card => {
   if (row.children.length) card.append(row);
 });
 </script>
+<!-- EXPERIENCE DATES: paste just above </body> -->
+<style>
+.experience .date{display:inline-block;margin-bottom:10px;padding:2px 10px;
+  background:#ffd23f;color:#0d1466;font-size:14px}
+.experience h3{line-height:1.3}
+.experience .company{margin:4px 0 10px;font-size:17px;opacity:.75}
+</style>
+<script>
+document.querySelectorAll(".experience article").forEach(card => {
+  const title = card.querySelector("h3");
+  const text = card.querySelector("p");
+
+  /* "Job title, Company" */
+  const [role, ...company] = title.textContent.split(", ");
+  /* "Date. Description" */
+  const [date, ...about] = text.textContent.split(". ");
+
+  const when = document.createElement("span");
+  when.className = "date";
+  when.textContent = date;
+
+  const where = document.createElement("p");
+  where.className = "company";
+  where.textContent = company.join(", ");
+
+  title.textContent = role;
+  text.textContent = about.join(". ");
+  title.before(when);
+  title.after(where);
+});
+</script>
+<!-- PROJECT ROLES: paste just above </body> -->
+<style>
+.projects .role{display:inline-block;margin-bottom:12px;padding:2px 10px;
+  background:#ffd23f;color:#0d1466;font-size:14px}
+.projects article:hover .role,.projects article:active .role{
+  background:#0d1466;color:#ffd23f}
+</style>
+<script>
+/* ===== EDIT YOUR ROLES HERE ===== */
+const ROLES = {
+  "Intercity transportation platform": "Backend developer",
+  "IoT monitoring platform":           "Full-stack developer",
+  "FreelanceEth":                      "Full-stack developer",
+  "Employee benefits ERP":             "Backend developer"
+};
+document.querySelectorAll(".projects article").forEach(card => {
+  const title = card.querySelector("h3");
+  const role = ROLES[title.textContent];
+  if (!role) return;
+  const tag = document.createElement("span");
+  tag.className = "role";
+  tag.textContent = role;
+  title.before(tag);
+});
+</script>
+<!-- PROJECT TASKS: paste just above </body> -->
+<style>
+.projects .tasks{margin-top:14px;padding:2px 0 2px 28px;border-left:4px solid #ffd23f}
+.projects .tasks-title{margin-top:16px;color:#ffd23f}
+.projects article:hover .tasks,.projects article:active .tasks{border-color:#0d1466}
+.projects article:hover .tasks-title,.projects article:active .tasks-title{color:#0d1466}
+</style>
+<script>
+/* ===== EDIT YOUR TASKS HERE ===== */
+const TASKS = {
+  "Intercity transportation platform": [
+    "Designed the backend architecture and APIs",
+    "Added Redis caching and Celery background tasks",
+    "Worked with frontend developers on dashboards"
+  ],
+  "IoT monitoring platform": [
+    "Built device monitoring and management interfaces",
+    "Prepared telemetry data for dashboards and reports"
+  ],
+  "FreelanceEth": [
+    "Designed and developed the marketplace",
+    "Integrated backend APIs and Firebase"
+  ],
+  "Employee benefits ERP": [
+    "Developed Django backend modules",
+    "Built REST APIs for managing employee benefits"
+  ]
+};
+document.querySelectorAll(".projects article").forEach(card => {
+  const tasks = TASKS[card.querySelector("h3").textContent];
+  if (!tasks) return;
+  const heading = document.createElement("p");
+  heading.className = "tasks-title";
+  heading.textContent = "What I did";
+  const list = document.createElement("ul");
+  list.className = "tasks";
+  tasks.forEach(task => {
+    const item = document.createElement("li");
+    item.textContent = task;
+    list.append(item);
+  });
+  const links = card.querySelector(".links");
+  card.insertBefore(heading, links);
+  card.insertBefore(list, links);
+});
+</script>
 </body>
 </html>
